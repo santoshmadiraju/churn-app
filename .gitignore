@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+
+# Keep the model artifacts tracked so Streamlit Cloud can load them
+!models/*.joblib
+!models/*.json
