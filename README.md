@@ -38,7 +38,7 @@ paired, which cancels the shared fold difficulty: every pairwise t-statistic
 came out below 0.7 against a threshold of 2.78 (df=4). The models are
 statistically indistinguishable.
 
-The fold-by-fold pattern makes this clearer — fold 2 was the worst for all three
+The fold-by-fold pattern makes this clearer fold 2 was the worst for all three
 models and folds 4 and 5 the best for all three. The variation tracks which data
 was held out, not which algorithm ran.
 
@@ -55,7 +55,7 @@ log loss, and two hyperparameters instead of ten.
 
 ## Why threshold 0.321 instead of 0.5
 
-At the default 0.5 cutoff the model scores 0.80 accuracy but only **0.55 recall** —
+At the default 0.5 cutoff the model scores 0.80 accuracy but only **0.55 recall**
 it misses 170 of 374 churners. For a system whose purpose is triggering retention
 offers, letting 45% of at-risk customers leave unflagged defeats the point.
 
@@ -89,7 +89,7 @@ not the metric.
 ## Key findings from EDA
 
 **Contract type dominates.** Month-to-month customers churn at 42.7%, one-year at
-11.3%, two-year at 2.8% — a 15× difference, or an odds ratio of 25.6. A long
+11.3%, two-year at 2.8% a 15× difference, or an odds ratio of 25.6. A long
 contract is a commitment device that makes leaving costly.
 
 **Tenure declines monotonically.** 52.9% of customers churn within the first six
@@ -107,7 +107,7 @@ customers are disproportionately month-to-month (68.7% vs DSL's 50.5%):
 | Two year | 1.9% | 7.2% | 4.00× |
 | *(uncontrolled)* | *19.0%* | *41.9%* | *3.08×* |
 
-Confounding inflated the raw figure but doesn't explain it away — the effect survives
+Confounding inflated the raw figure but doesn't explain it away the effect survives
 within every contract tier. Price is the likely mechanism: fiber averages $91.50/month
 against DSL's $58.10.
 
@@ -148,7 +148,7 @@ columns.
 
 - **`MonthlyCharges` and `InternetService` are collinear**, and their individual
   coefficients are not interpretable. Refitting without `InternetService` flips the
-  `MonthlyCharges` coefficient from −0.13 to +1.03 — sign reversed, magnitude 8×.
+  `MonthlyCharges` coefficient from −0.13 to +1.03 sign reversed, magnitude 8×.
   Neither value is wrong; they answer different conditional questions. This is why
   the app states the limitation instead of displaying a feature-importance chart.
 - **The tenure effect is partly survivorship.** Long-tenured customers are by
@@ -188,7 +188,7 @@ churn-app/
 ```
 
 The saved artifact is a full sklearn `Pipeline`, so preprocessing travels with the
-model — a raw customer row goes in and a probability comes out, with no risk of the
+model a raw customer row goes in and a probability comes out, with no risk of the
 app encoding differently than training did. The decision threshold is stored in
 metadata because sklearn doesn't persist it: `predict()` would silently apply 0.5.
 
